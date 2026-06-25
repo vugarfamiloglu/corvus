@@ -205,6 +205,15 @@ parsing and delivery backoff.
 
 ---
 
+## Screenshots
+
+<img width="1904" height="911" alt="001" src="https://github.com/user-attachments/assets/76b493dd-2050-4fb3-b90f-f68ac81664ef" />
+
+<img width="1919" height="910" alt="002" src="https://github.com/user-attachments/assets/a042fa78-a44f-4290-a0b2-d47bbe361dcf" />
+
+<img width="1919" height="908" alt="003" src="https://github.com/user-attachments/assets/346eb0e6-2a9a-4a91-ace7-eaa75f9f128b" />
+
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE).
