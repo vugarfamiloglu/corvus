@@ -1,0 +1,17 @@
+{{define "content"}}
+{{with index .Data "Domain"}}
+<h2>DNS records · {{.Name}}</h2>
+{{end}}
+<p class="sub">Publish these records at your DNS provider so other mail servers trust and route mail for this domain. The DKIM public key is generated and stored encrypted by Corvus.</p>
+<div class="panel">
+  <table class="recs">
+    <thead><tr><th>Type</th><th>Host / name</th><th>Value</th></tr></thead>
+    <tbody>
+    {{range index .Data "Records"}}
+      <tr><td>{{.Type}}</td><td>{{.Host}}</td><td>{{.Value}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</div>
+<p class="sub">PTR / reverse DNS must be set at your VPS provider's control panel (only the IP owner can do this); it should resolve the server IP back to the mail hostname.</p>
+{{end}}

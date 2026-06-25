@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Corvus</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+{{if .User}}
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark">🦅</span><span class="word">Corvus</span></div>
+    <nav>
+      {{if .IsAdmin}}
+      <a href="/" class="{{if eq .Active "dashboard"}}active{{end}}"><span class="g">▦</span>Dashboard</a>
+      <a href="/domains" class="{{if eq .Active "domains"}}active{{end}}"><span class="g">◈</span>Domains</a>
+      <a href="/mailboxes" class="{{if eq .Active "mailboxes"}}active{{end}}"><span class="g">✉</span>Mailboxes</a>
+      <a href="/aliases" class="{{if eq .Active "aliases"}}active{{end}}"><span class="g">↪</span>Aliases</a>
+      <a href="/queue" class="{{if eq .Active "queue"}}active{{end}}"><span class="g">⇅</span>Queue</a>
+      <a href="/logs" class="{{if eq .Active "logs"}}active{{end}}"><span class="g">≣</span>Logs</a>
+      <div class="navsep">Mailbox</div>
+      {{end}}
+      <a href="/mail" class="{{if eq .Active "mail"}}active{{end}}"><span class="g">✦</span>Webmail</a>
+    </nav>
+    <div class="side-foot">a from-scratch mail server</div>
+  </aside>
+
+  <header class="topbar">
+    <div class="crumb">CORVUS</div><span class="chev">›</span>
+    <div class="title">{{.Title}}</div>
+    <div class="spacer"></div>
+    <div class="who"><span class="dot"></span>{{.User.Address}}</div>
+    <form method="post" action="/logout"><button class="btn ghost">Sign out</button></form>
+  </header>
+
+  <main class="workbench">
+    {{if .Msg}}<div class="flash ok">{{.Msg}}</div>{{end}}
+    {{if .Err}}<div class="flash err">{{.Err}}</div>{{end}}
+    {{template "content" .}}
+  </main>
+</div>
+{{else}}
+  <div class="auth-wrap">{{template "content" .}}</div>
+{{end}}
+</body>
+</html>

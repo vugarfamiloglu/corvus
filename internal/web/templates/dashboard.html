@@ -1,0 +1,24 @@
+{{define "content"}}
+<h2>Overview</h2>
+<p class="sub">Live state of the Corvus mail server.</p>
+{{with index .Data "Stats"}}
+<div class="cards">
+  <div class="card"><div class="k">Domains</div><div class="v">{{.Domains}}</div></div>
+  <div class="card"><div class="k">Mailboxes</div><div class="v">{{.Mailboxes}}</div></div>
+  <div class="card"><div class="k">Aliases</div><div class="v">{{.Aliases}}</div></div>
+  <div class="card"><div class="k">Messages</div><div class="v">{{.Messages}}</div></div>
+  <div class="card"><div class="k">Queue · waiting</div><div class="v small">{{.QueueQueued}}</div></div>
+  <div class="card"><div class="k">Queue · sent</div><div class="v small">{{.QueueSent}}</div></div>
+  <div class="card"><div class="k">Queue · failed</div><div class="v small">{{.QueueFailed}}</div></div>
+  <div class="card"><div class="k">Storage used</div><div class="v small">{{bytes .UsedBytes}}</div></div>
+</div>
+{{end}}
+<div class="panel">
+  <h3>Recent activity</h3>
+  <div class="logmon">
+    {{range index .Data "Logs"}}
+    <div class="ln lv-{{.Level}}">{{since .Time}}  [{{.Source}}] {{.Message}}</div>
+    {{else}}<div class="ln">No activity yet — send a message to see logs.</div>{{end}}
+  </div>
+</div>
+{{end}}

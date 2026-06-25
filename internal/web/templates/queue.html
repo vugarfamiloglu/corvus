@@ -1,0 +1,31 @@
+{{define "content"}}
+<h2>Outbound queue</h2>
+<p class="sub">Messages awaiting external delivery. Without an internet-reachable static IP and open port 25, external delivery stays deferred — expected for a portfolio deployment.</p>
+<div class="panel">
+  <table>
+    <thead><tr><th>From</th><th>To</th><th>Status</th><th>Attempts</th><th>Last error</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data}}
+      <tr>
+        <td class="mono">{{.EnvelopeFrom}}</td>
+        <td class="mono">{{.EnvelopeTo}}</td>
+        <td>
+          {{if eq .Status "sent"}}<span class="tag ok">sent</span>
+          {{else if eq .Status "failed"}}<span class="tag bad">failed</span>
+          {{else if eq .Status "deferred"}}<span class="tag warn">deferred</span>
+          {{else}}<span class="tag">queued</span>{{end}}
+        </td>
+        <td>{{.Attempts}}</td>
+        <td class="mono" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{.LastError}}</td>
+        <td style="text-align:right">
+          <form class="inline" method="post" action="/queue/retry">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn ghost sm">Requeue</button>
+          </form>
+        </td>
+      </tr>
+    {{else}}<tr><td colspan="6">Queue is empty.</td></tr>{{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

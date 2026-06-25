@@ -1,0 +1,41 @@
+{{define "content"}}
+<h2>Mailboxes</h2>
+<p class="sub">User accounts. Passwords are hashed with argon2id; default folders are created automatically.</p>
+<div class="panel">
+  <h3>Create mailbox</h3>
+  <form method="post" action="/mailboxes" class="formgrid">
+    <div><label>Local part</label><input name="local" placeholder="alice" required></div>
+    <div><label>Domain</label>
+      <select name="domain" required>
+        {{range index .Data "Domains"}}<option value="{{.Name}}">{{.Name}}</option>{{end}}
+      </select>
+    </div>
+    <div><label>Password</label><input name="password" type="password" required></div>
+    <div><label>Quota (MB, 0 = ∞)</label><input name="quota_mb" type="number" value="0"></div>
+    <div><label>Admin</label><input name="admin" type="checkbox"></div>
+    <div><button class="btn">Create</button></div>
+  </form>
+</div>
+<div class="panel">
+  <h3>Mailboxes</h3>
+  <table>
+    <thead><tr><th>Address</th><th>Quota</th><th>Used</th><th>Role</th><th></th></tr></thead>
+    <tbody>
+    {{range index .Data "Mailboxes"}}
+      <tr>
+        <td class="mono">{{.Address}}</td>
+        <td>{{if .QuotaBytes}}{{bytes .QuotaBytes}}{{else}}∞{{end}}</td>
+        <td>{{bytes .UsedBytes}}</td>
+        <td>{{if .IsAdmin}}<span class="tag warn">admin</span>{{else}}<span class="tag">user</span>{{end}}</td>
+        <td style="text-align:right">
+          <form class="inline" method="post" action="/mailboxes/delete" onsubmit="return confirm('Delete {{.Address}}?')">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn danger sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{else}}<tr><td colspan="5">No mailboxes yet.</td></tr>{{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

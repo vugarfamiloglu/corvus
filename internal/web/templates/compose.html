@@ -1,0 +1,18 @@
+{{define "content"}}
+<h2>Compose</h2>
+<p class="sub">The message is DKIM-signed, filed in Sent, delivered locally for local recipients and queued for external ones.</p>
+<div class="panel">
+  <form method="post" action="/mail/send">
+    <label>To (comma-separated)</label>
+    <input name="to" value="{{index .Data "To"}}" placeholder="someone@example.com" required>
+    <label style="margin-top:12px">Subject</label>
+    <input name="subject" value="{{index .Data "Subject"}}">
+    <label style="margin-top:12px">Message</label>
+    <textarea name="body" placeholder="Write your message…"></textarea>
+    <div style="margin-top:16px">
+      <button class="btn">Send</button>
+      <a class="btn ghost" href="/mail">Cancel</a>
+    </div>
+  </form>
+</div>
+{{end}}

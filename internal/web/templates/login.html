@@ -1,0 +1,14 @@
+{{define "content"}}
+<div class="auth-card">
+  <div class="brand"><span class="mark">🦅</span><span class="word">Corvus</span></div>
+  <p class="tag-line">self-hosted mail server</p>
+  {{if .Err}}<div class="flash err">{{.Err}}</div>{{end}}
+  <form method="post" action="/login">
+    <label>Email address</label>
+    <input name="address" type="email" placeholder="postmaster@corvus.local" autofocus>
+    <label>Password</label>
+    <input name="password" type="password">
+    <button class="btn">Sign in</button>
+  </form>
+</div>
+{{end}}

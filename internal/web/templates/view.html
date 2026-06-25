@@ -1,0 +1,17 @@
+{{define "content"}}
+<a class="btn ghost sm" href="javascript:history.back()">← Back</a>
+<div class="panel msgview" style="margin-top:14px">
+  <div class="hdr">
+    <div class="s">{{.Title}}</div>
+    <div class="mono" style="color:var(--text-2);margin-top:8px;font-size:12.5px">
+      From: {{index .Data "From"}}<br>
+      To: {{index .Data "To"}}<br>
+      Date: {{index .Data "Date"}}
+    </div>
+  </div>
+  <pre>{{index .Data "Body"}}</pre>
+  <div style="margin-top:18px">
+    <a class="btn sm" href="/mail/compose?to={{index .Data "From"}}&subject=Re: {{.Title}}">Reply</a>
+  </div>
+</div>
+{{end}}

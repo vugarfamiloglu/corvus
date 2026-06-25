@@ -1,0 +1,27 @@
+{{define "content"}}
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+  <h2 style="margin:0">Webmail</h2>
+  <a class="btn sm" href="/mail/compose">✎ Compose</a>
+</div>
+<div class="maillayout">
+  <div class="folders panel" style="padding:10px">
+    {{$cur := index .Data "Folder"}}
+    {{range index .Data "Folders"}}
+      <a href="/mail?folder={{.Name}}" class="{{if eq .Name $cur}}active{{end}}">{{.Name}}</a>
+    {{end}}
+  </div>
+  <div class="panel" style="padding:6px 0">
+    <table class="maillist">
+      <tbody>
+      {{range index .Data "Rows"}}
+        <tr class="{{if .Seen}}seen{{else}}unseen{{end}}" onclick="location='/mail/view?id={{.ID}}'">
+          <td style="width:38%" class="mono">{{.From}}</td>
+          <td>{{.Subject}}</td>
+          <td style="width:130px;text-align:right" class="mono">{{.Date}}</td>
+        </tr>
+      {{else}}<tr><td style="padding:18px">This folder is empty.</td></tr>{{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,22 @@
+{{define "content"}}
+<h2>Live logs</h2>
+<p class="sub">In-memory log monitor — SMTP, IMAP, POP3, delivery and web events, refreshed every two seconds.</p>
+<div class="panel">
+  <div class="logmon" id="logmon"><div class="ln">loading…</div></div>
+</div>
+<script>
+async function refresh() {
+  try {
+    const r = await fetch('/logs.json');
+    const rows = await r.json();
+    const el = document.getElementById('logmon');
+    el.innerHTML = rows.map(e =>
+      `<div class="ln lv-${e.level}">${e.time.replace('T',' ').slice(0,19)}  [${e.source||'-'}] ${escapeHtml(e.message)}</div>`
+    ).join('') || '<div class="ln">No activity yet.</div>';
+    el.scrollTop = el.scrollHeight;
+  } catch (e) {}
+}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+refresh(); setInterval(refresh, 2000);
+</script>
+{{end}}

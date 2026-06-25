@@ -1,0 +1,33 @@
+{{define "content"}}
+<h2>Domains</h2>
+<p class="sub">Each domain is provisioned with a DKIM signing key automatically.</p>
+<div class="panel">
+  <h3>Add domain</h3>
+  <form method="post" action="/domains" class="formgrid">
+    <div><label>Domain name</label><input name="name" placeholder="example.com" required></div>
+    <div><button class="btn">Add domain</button></div>
+  </form>
+</div>
+<div class="panel">
+  <h3>Domains</h3>
+  <table>
+    <thead><tr><th>Domain</th><th>DKIM selector</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data}}
+      <tr>
+        <td class="mono">{{.Name}}</td>
+        <td class="mono">{{.DKIMSelector}}</td>
+        <td>{{since .CreatedAt}}</td>
+        <td style="text-align:right">
+          <a class="btn ghost sm" href="/dns?domain={{.Name}}">DNS records</a>
+          <form class="inline" method="post" action="/domains/delete" onsubmit="return confirm('Delete {{.Name}} and all its mailboxes?')">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn danger sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{else}}<tr><td colspan="4">No domains yet.</td></tr>{{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

@@ -1,0 +1,34 @@
+{{define "content"}}
+<h2>Aliases</h2>
+<p class="sub">Forward an address to a real mailbox, or set a catch-all for a whole domain.</p>
+<div class="panel">
+  <h3>Add alias</h3>
+  <form method="post" action="/aliases" class="formgrid">
+    <div><label>Source address</label><input name="source" placeholder="sales@example.com" required></div>
+    <div><label>Destination</label><input name="destination" placeholder="alice@example.com" required></div>
+    <div><label>Catch-all</label><input name="catchall" type="checkbox"></div>
+    <div><button class="btn">Add alias</button></div>
+  </form>
+</div>
+<div class="panel">
+  <h3>Aliases</h3>
+  <table>
+    <thead><tr><th>Source</th><th>Destination</th><th>Type</th><th></th></tr></thead>
+    <tbody>
+    {{range index .Data "Aliases"}}
+      <tr>
+        <td class="mono">{{.Source}}</td>
+        <td class="mono">{{.Destination}}</td>
+        <td>{{if .IsCatchall}}<span class="tag warn">catch-all</span>{{else}}<span class="tag">alias</span>{{end}}</td>
+        <td style="text-align:right">
+          <form class="inline" method="post" action="/aliases/delete">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn danger sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{else}}<tr><td colspan="4">No aliases yet.</td></tr>{{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}
