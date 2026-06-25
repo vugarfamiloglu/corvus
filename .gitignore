@@ -1,0 +1,17 @@
+# Runtime data: database, Maildir, vault key, self-signed certs, queue
+/data/
+
+# Built binaries
+/corvus
+/corvus.exe
+*.exe
+
+# Local environment
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
