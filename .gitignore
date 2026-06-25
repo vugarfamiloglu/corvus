@@ -5,6 +5,7 @@
 /corvus
 /corvus.exe
 *.exe
+*.exe~
 
 # Local environment
 .env

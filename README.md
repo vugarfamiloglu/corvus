@@ -11,6 +11,14 @@ wire protocol (RFC 5321, 3501, 1939) and authentication mechanism (DKIM
 RFC 6376, SPF RFC 7208, DMARC RFC 7489) is implemented in this repository — no
 third-party mail libraries.
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26">
+  <img src="https://img.shields.io/badge/License-Apache%202.0-D22128?style=for-the-badge&logo=apache&logoColor=white" alt="License Apache 2.0">
+  <img src="https://img.shields.io/badge/build-single%20binary-2496ED?style=for-the-badge" alt="Single binary">
+  <img src="https://img.shields.io/badge/CGO-disabled-16A34A?style=for-the-badge" alt="CGO disabled">
+  <img src="https://img.shields.io/badge/mail%20protocols-from%20scratch-6D28D9?style=for-the-badge" alt="From scratch">
+</p>
+
 ---
 
 ## Features
@@ -26,6 +34,32 @@ third-party mail libraries.
 | **TLS** | STARTTLS + implicit TLS on every protocol; auto-generated self-signed cert (or bring your own) |
 | **Web** | Admin panel (domains, mailboxes, aliases, queue, **DKIM/DNS wizard**, live log monitor) + minimal webmail (read, compose, send) |
 | **Storage** | SQLite (pure-Go, no CGO) for metadata + Maildir-style tree on disk for bodies |
+
+---
+
+## 🛠 Tech Stack
+
+![Language](https://img.shields.io/badge/Language-Go%201.26-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20Maildir-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Web](https://img.shields.io/badge/Web-html%2Ftemplate%20%2B%20embed-7E57C2?style=for-the-badge&logo=go&logoColor=white)
+![Protocols](https://img.shields.io/badge/Protocols-SMTP%2C%20IMAP%2C%20POP3-4B5563?style=for-the-badge)
+![Email Auth](https://img.shields.io/badge/Email%20Auth-DKIM%2C%20SPF%2C%20DMARC-6D28D9?style=for-the-badge)
+![Crypto](https://img.shields.io/badge/Crypto-argon2id%20%2B%20AES--256--GCM-B91C1C?style=for-the-badge)
+![Deploy](https://img.shields.io/badge/Deploy-Docker%20%2B%20systemd-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+| Layer | Technology |
+|-------|-----------|
+| **Language** | Go 1.26 — standard library (`net`, `crypto/tls`, `crypto/rand`) |
+| **Storage** | SQLite (pure-Go `modernc.org/sqlite`, WAL) + Maildir on disk |
+| **Email auth** | DKIM RSA-2048 (RFC 6376), SPF (RFC 7208), DMARC (RFC 7489) — from scratch |
+| **Crypto** | argon2id (passwords), AES-256-GCM (DKIM key vault) |
+| **Protocols** | SMTP (RFC 5321) · IMAP4rev1 (RFC 3501) · POP3 (RFC 1939) |
+| **Web** | `html/template` + `embed` — no build step |
+| **Deploy** | Docker · systemd · single static binary |
+
+> Only two direct module dependencies (`golang.org/x/crypto` for argon2,
+> `modernc.org/sqlite` for pure-Go storage); every mail protocol and DKIM/SPF/
+> DMARC check is hand-written on the standard library.
 
 ---
 
